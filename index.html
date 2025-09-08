@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday || Adek</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="icon" href="favicon.png" type="image/png">
+</head>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fff7ed 100%);
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(45deg, #fdf2f8, #fce7f3, #fff7ed);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+
+        .flower-container {
+            flex: 1;
+            text-align: center;
+        }
+
+        .flower-image {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 8px solid white;
+        }
+
+        .flower-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .title-container {
+            flex: 1;
+            text-align: center;
+        }
+
+        .birthday-title {
+            font-size: 5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ec4899, #f472b6, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #be185d;
+            margin-top: 1rem;
+            opacity: 0.8;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ec4899;
+            font-size: 1.2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .options-section {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .option-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 50vh;
+        }
+
+        .option-card:hover {
+            transform: scale(1.02);
+            box-shadow: inset 0 0 100px rgba(255,255,255,0.2);
+        }
+
+        .letter-card {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            color: #374151;
+        }
+
+        .coupons-card {
+            background: linear-gradient(135deg, #fce7f3, #f3e8ff);
+            color: #581c87;
+        }
+
+        .gift-card {
+            background: linear-gradient(135deg, #fed7d7, #fbb6ce);
+            color: #7c2d12;
+        }
+
+        .crossword-card {
+            background: linear-gradient(135deg, #c084fc, #a855f7);
+            color: white;
+        }
+
+        .option-icon {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .option-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .option-title {
+            font-size: 3rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+
+        .close:hover {
+            color: #ec4899;
+        }
+
+        .letter-content {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .letter-content h2 {
+            color: #ec4899;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .letter-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #374151;
+            margin-bottom: 1.5rem;
+        }
+
+        .coupons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .coupon-item {
+            background: linear-gradient(135deg, #fce7f3, #f3e8ff);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 3px dashed #ec4899;
+            transition: transform 0.3s ease;
+        }
+
+        .coupon-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .coupon-image {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 10px;
+        }
+
+        .coupon-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .coupon-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #be185d;
+            margin-bottom: 0.5rem;
+        }
+
+        .coupon-description {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        .gift-content {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .gift-content h2 {
+            color: #ec4899;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .gift-button {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .gift-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(236, 72, 153, 0.4);
+        }
+
+        .crossword-content {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .crossword-content h2 {
+            color: #ec4899;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .crossword-frame {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .birthday-title {
+                font-size: 3rem;
+            }
+
+            .flower-image {
+                width: 250px;
+                height: 250px;
+            }
+
+            .option-title {
+                font-size: 2rem;
+            }
+
+            .option-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .coupons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="flower-container">
+                <div class="flower-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ca7740e5-2dd0-4392-ab1a-b37fe6a4ebab.png" alt="Beautiful bouquet of pink and white roses with baby breath flowers arranged in a soft cream background" onerror="this.style.background='linear-gradient(45deg, #fce7f3, #f3e8ff)'; this.innerHTML='🌸';">
+                </div>
+            </div>
+            <div class="title-container">
+                <h1 class="birthday-title">HAPPY BIRTHDAY CANTIK</h1>
+                <p class="subtitle">Buat hari mu jadi lebih berwarna</p>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            Scroll Kebawah Yaa ↓
+        </div>
+    </section>
+
+    <!-- Options Section -->
+    <section class="options-section">
+        <div class="option-card letter-card" onclick="openLetterModal()">
+            <div class="option-icon">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/15d91d01-265d-4e68-8041-7dfdf11fffa3.png" alt="Red envelope with white letter paper sticking out, elegant vintage style with wax seal" onerror="this.style.background='#ef4444'; this.innerHTML='✉️';">
+            </div>
+            <h2 class="option-title">LETTER</h2>
+        </div>
+
+        <div class="option-card coupons-card" onclick="openCouponsModal()">
+            <div class="option-icon">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/689ab494-d768-4f86-9e7a-09ee60a74f78.png" alt="Stack of colorful gift coupons and vouchers with ribbon ties and decorative borders" onerror="this.style.background='#ec4899'; this.innerHTML='🎫';">
+            </div>
+            <h2 class="option-title">COUPONS</h2>
+        </div>
+
+        <div class="option-card gift-card" onclick="openGiftModal()">
+            <div class="option-icon">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fbece13b-95e7-404b-9961-2e8b8b7d7520.png" alt="Wrapped gift box with golden ribbon and bow on cream background, elegant present styling" onerror="this.style.background='#f97316'; this.innerHTML='🎁';">
+            </div>
+            <h2 class="option-title">GIFT</h2>
+        </div>
+
+        <div class="option-card crossword-card" onclick="openCrosswordModal()">
+            <div class="option-icon">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a470d0cf-96d2-4763-8a63-1dbfcbf4c239.png" alt="Crossword puzzle grid with pencil and question marks, black and white puzzle design" onerror="this.style.background='#6366f1'; this.innerHTML='🧩';">
+            </div>
+            <h2 class="option-title">CROSSWORD</h2>
+        </div>
+    </section>
+
+    <!-- Letter Modal -->
+    <div id="letterModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('letterModal')">&times;</span>
+            <div class="letter-content">
+                <h2>Happy Birthday Adek</h2>
+                <p>Dear My Little Princess,</p>
+                <p>Love, even though I can’t be there with you right now, my heart feels so close to you. Happy birthday from afar. Distance can’t stop me from sending you all my love, my prayers, and my warmest wishes.
+I hope this year brings you so much joy, growth, and everything you’ve been wishing for. Semoga apa yang kamu cari ketemu, apa yang kamu impikan jadi nyata, dan apa yang kamu butuhkan selalu datang tepat waktu.
+Even in the toughest days, please remember—distance doesn’t change the fact that you’re worthy, precious, and deeply loved. Imagine me whispering from far away: you’re strong enough, you deserve the best, and you’re never alone.</p>
+                <p>Semoga kamu selalu sehat, penuh energi baik, dikelilingi orang-orang yang tulus, dan diberi banyak kemudahan di setiap langkah. I’m rooting for you, always.
+So, even from miles away, aku rayain kamu hari ini, in my own way. Happy birthday, love. Here’s to you, to us, and to every dream we’ll keep chasing—even across the distance.</p>
+                <p>I wish that i could celebrate it with you,<br><strong>Happy Birthday!</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coupons Modal -->
+    <div id="couponsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('couponsModal')">&times;</span>
+            <div class="coupons-grid">
+                <div class="coupon-item">
+                    <div class="coupon-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8d9187ec-3edb-4948-85d6-56789bf063a0.png" alt="Netflix logo on red background with play button icon for streaming entertainment" onerror="this.style.background='#e50914'; this.innerHTML='N';">
+                    </div>
+                    <div class="coupon-title">Netflix & Chill</div>
+                    <div class="coupon-description">Nonton film yang adek mau</div>
+                </div>
+                <div class="coupon-item">
+                    <div class="coupon-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/58df101e-904c-40b8-80ad-f7367ec65dab.png" alt="Elegant dinner table setting with wine glasses, candles, and fine dining silverware" onerror="this.style.background='#8b5a2b'; this.innerHTML='🍽️';">
+                    </div>
+                    <div class="coupon-title">Dinner Date</div>
+                    <div class="coupon-description">Makan di kosan masing'</div>
+                </div>
+                <div class="coupon-item">
+                    <div class="coupon-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/16415541-25b8-4605-bb03-35a416d475c3.png" alt="Warm embrace silhouette with heart shapes, cozy and loving hug illustration" onerror="this.style.background='#f472b6'; this.innerHTML='🤗';">
+                    </div>
+                    <div class="coupon-title">Warm Hug</div>
+                    <div class="coupon-description">Peluk aja pibubies dulu</div>
+                </div>
+                <div class="coupon-item">
+                    <div class="coupon-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7643d45d-84f8-4afa-bb9f-c019c24cdb18.png" alt="Digital world map with airplane routes and location pins showing virtual travel destinations" onerror="this.style.background='#06b6d4'; this.innerHTML='✈️';">
+                    </div>
+                    <div class="coupon-title">Virtual Trip</div>
+                    <div class="coupon-description">Ntar aku jalan jalan sambil vc</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gift Modal -->
+    <div id="giftModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('giftModal')">&times;</span>
+            <div class="gift-content">
+                <h2>Special Gift</h2>
+                <p>Your birthday surprise is waiting for adek!</p>
+                <a href="https://gifft.me/o/hm/oskzvszmhs2df7aw7w5dnbiw" target="_blank" class="gift-button">
+                    Buka dong hadiah kecil dari anak kos ini
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crossword Modal -->
+    <div id="crosswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('crosswordModal')">&times;</span>
+            <div class="crossword-content">
+                <h2>Birthday Crossword</h2>
+                <p>Enjoy aja kerjainnya kalau bener semua dapat hadiah</p>
+                <iframe src="https://crosswordlabs.com/embed/2025-09-08-128" class="crossword-frame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling effect
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroSection = document.querySelector('.hero-section');
+            
+            if (scrolled > 0) {
+                heroSection.style.transform = `translateY(${scrolled * 0.5}px)`;
+                heroSection.style.opacity = Math.max(0, 1 - scrolled / window.innerHeight);
+            }
+        });
+
+        // Modal functions
+        function openLetterModal() {
+            document.getElementById('letterModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openCouponsModal() {
+            document.getElementById('couponsModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openGiftModal() {
+            document.getElementById('giftModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openCrosswordModal() {
+            document.getElementById('crosswordModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Add entrance animations
+        window.addEventListener('load', function() {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.style.opacity = '0';
+            heroContent.style.transform = 'translateY(50px)';
+            
+            setTimeout(() => {
+                heroContent.style.transition = 'all 1s ease';
+                heroContent.style.opacity = '1';
+                heroContent.style.transform = 'translateY(0)';
+            }, 300);
+        });
+
+        // Add floating particles effect
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = Math.random() * 6 + 4 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = ['#fce7f3', '#f3e8ff', '#fed7d7', '#c084fc'][Math.floor(Math.random() * 4)];
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = '100vh';
+            particle.style.opacity = Math.random() * 0.8 + 0.2;
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1';
+            
+            document.body.appendChild(particle);
+            
+            const animationDuration = Math.random() * 3000 + 2000;
+            const drift = Math.random() * 200 - 100;
+            
+            particle.animate([
+                { transform: 'translateY(0) translateX(0)' },
+                { transform: `translateY(-100vh) translateX(${drift}px)` }
+            ], {
+                duration: animationDuration,
+                easing: 'linear'
+            }).onfinish = () => {
+                particle.remove();
+            };
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 500);
+    </script>
+</body>
+</html>
